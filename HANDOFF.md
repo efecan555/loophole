@@ -1,0 +1,12 @@
+# Nöbet Defteri (Antigravity <-> OpenCode)
+- Son Çalışan Araç: Antigravity
+- Tamamlanan İşler:
+  - `[UI-ENGINE]` görevleri tamamlandı (BFS + Karp-Miller Dominance + Replay + 4 senaryo + archival UI).
+  - `[BACKEND]` görevleri tamamlandı (`/api/compile-policy` ve `/api/patch-policy`, `gemini-3.5-flash-lite`, `temperature: 0`, `maxOutputTokens: 8192`, `responseMimeType: "application/json"`, markdown fence temizliği, Zod + kapalı döngü solver + `LEGITIMATE FLOWS` doğrulaması).
+  - Teslim & Güvenlik hazırlıkları tamamlandı:
+    - Boş veya `> 5000` karakter girdilere `400`, IP bazlı dakikada maks. 15 istek sınırını aşanlara `429` (`Retry-After`) döndüren sunucu korumaları (`src/lib/rate-limit.ts`) eklendi.
+    - Tüm repoda `NEXT_PUBLIC_` anahtar sızıntısı, `dangerouslySetInnerHTML`, `eval` olmadığı ve `.env*` dosyalarının `.gitignore` içinde olduğu (`!.env.example` istisnasıyla) doğrulandı; `.env.example` oluşturuldu.
+    - İngilizce ve dürüst kapsamlı `README.md` (`Live Demo: [TBD]`, mimari, Karp-Miller açıklaması, `Depth 12 / 10,000 states` ve `OUT OF FORMAL SCOPE` sınırları, kurulum adımları) yazıldı.
+    - `npm audit --audit-level=high` (`0 vulnerabilities`), `npx tsc --noEmit`, `npm run lint` ve `npm run build` sıfır hatayla geçti; tüm dosyalar `<= 250` satır sınırının altında.
+- Sıradaki Adım:
+  - Vercel deploy + `README.md` içindeki `Live Demo: [TBD]` bağlantısının güncellenmesi ve 2 dakikalık demo videosu kaydı.
